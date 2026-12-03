@@ -3,13 +3,21 @@ import com.sun.net.httpserver.HttpHandler;
 import java.io.IOException;
 import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
-import java.sql.*;
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Statement;
 
 public class VacancyHandler implements HttpHandler {
 
+    // MainServer fayli hali yaratilmagan bo'lsa ham xato bermasligi uchun shu yerga qo'shildi
+    private static final String DB_URL = "jdbc:mysql://localhost:3306/ishtop_db";
+    private static final String DB_USER = "root";
+    private static final String DB_PASS = "parolingiz";
+
     @Override
     public void handle(HttpExchange exchange) throws IOException {
-        // Frontend (HTML/JS) ulanishi uchun CORS ruxsati
         exchange.getResponseHeaders().add("Access-Control-Allow-Origin", "*");
         exchange.getResponseHeaders().add("Content-Type", "application/json; charset=UTF-8");
 
@@ -31,12 +39,13 @@ public class VacancyHandler implements HttpHandler {
     }
 
     private String getVacanciesFromDatabase() {
-        StringBuilder json = new StringBuilder("");
+        // TUZATILDI: Boshiga "[" belgisi qo'shildi
+        StringBuilder json = new StringBuilder("[");
         String sql = "SELECT v.id, v.category, v.title, v.company, v.salary, v.created_at, " +
                      "m.full_name AS manager_name, m.phone_number AS manager_phone " +
                      "FROM vacancies v JOIN managers m ON v.manager_id = m.id";
 
-        try (Connection conn = DriverManager.getConnection(MainServer.DB_URL, MainServer.DB_USER, MainServer.DB_PASS);
+        try (Connection conn = DriverManager.getConnection(DB_URL, DB_USER, DB_PASS);
              Statement stmt = conn.createStatement();
              ResultSet rs = stmt.executeQuery(sql)) {
 
@@ -66,4 +75,4 @@ public class VacancyHandler implements HttpHandler {
     private String escapeJson(String text) {
         return text == null ? "" : text.replace("\"", "\\\"");
     }
-} 
+}
