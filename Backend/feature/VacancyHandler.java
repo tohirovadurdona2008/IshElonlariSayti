@@ -31,7 +31,7 @@ public class VacancyHandler implements HttpHandler {
     }
 
     private String getVacanciesFromDatabase() {
-        StringBuilder json = new StringBuilder("[");
+        StringBuilder json = new StringBuilder("");
         String sql = "SELECT v.id, v.category, v.title, v.company, v.salary, v.created_at, " +
                      "m.full_name AS manager_name, m.phone_number AS manager_phone " +
                      "FROM vacancies v JOIN managers m ON v.manager_id = m.id";
