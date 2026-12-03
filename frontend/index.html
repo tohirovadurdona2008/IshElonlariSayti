@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IshTop.uz — O‘zbekistondagi Bo‘sh Ish O‘rinlari Portali</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="toast" class="toast"></div>
+
+    <!-- YUQORI PANEL -->
+    <header class="navbar">
+        <div class="nav-brand">
+            <span class="logo-badge">IT</span>
+            <h1>IshTop<span>.uz</span></h1>
+        </div>
+        <div class="nav-actions">
+            <span class="user-badge" id="user-status">Mehmon foydalanuvchi</span>
+            <button id="my-apps-btn" class="btn btn-light">
+                📋 Mening arizalarim (<b id="applied-count">0</b>)
+            </button>
+        </div>
+    </header>
+
+    <!-- QIDIRUV VA FILTR -->
+    <section class="hero-section">
+        <div class="hero-content">
+            <h2>O‘zingizga mos ishni toping va bir zumda ariza yuboring</h2>
+            <p>Ishonchli kompaniyalar, ochiq maoshlar va bevosita ish rahbari bilan aloqa</p>
+            
+            <div class="search-bar">
+                <input type="text" id="search-input" placeholder="Lavozim, kompaniya yoki ish rahbari ismini yozing...">
+                <select id="category-filter">
+                    <option value="all">Barcha sohalar</option>
+                    <option value="IT">IT va Dasturlash</option>
+                    <option value="Dizayn">Dizayn va Kreativ</option>
+                    <option value="Marketing">Marketing va SMM</option>
+                    <option value="Moliya">Moliya va Buxgalteriya</option>
+                </select>
+            </div>
+        </div>
+    </section>
+
+    <!-- ASOSIY VAKANSIYALAR RO'YXATI -->
+    <main class="main-container">
+        <div class="section-header">
+            <h3>Mavjud bo‘sh ish o‘rinlari</h3>
+            <span class="stats-badge">Topildi: <b id="jobs-count">0</b> ta vakansiya</span>
+        </div>
+
+        <div id="jobs-container" class="jobs-grid"></div>
+    </main>
+
+    <!-- 1-MODAL: ISHGA JOYLASHISH (EMAIL VA PAROL) -->
+    <div id="apply-modal" class="modal-overlay hidden">
+        <div class="modal-card">
+            <div class="modal-header">
+                <div>
+                    <span class="modal-tag">Ishga joylashish uchun ariza</span>
+                    <h2 id="modal-job-title">Lavozim nomi</h2>
+                    <p id="modal-job-company" class="modal-subtitle">Kompaniya • Ish rahbari</p>
+                </div>
+                <button class="close-btn" onclick="closeModal('apply-modal')">&times;</button>
+            </div>
+
+            <form id="apply-form" novalidate>
+                <div class="form-group">
+                    <label for="applicant-name">Ism va familiyangiz</label>
+                    <input type="text" id="applicant-name" placeholder="Masalan: Jasur Karimov" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="applicant-email">Email akkauntingiz</label>
+                    <input type="email" id="applicant-email" placeholder="nomzod@gmail.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="applicant-password">Akkaunt paroli (Tasdiqlash uchun)</label>
+                    <input type="password" id="applicant-password" placeholder="Kamida 5 ta belgi" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="applicant-phone">Bog‘lanish uchun telefon raqamingiz</label>
+                    <input type="tel" id="applicant-phone" placeholder="+998 90 999 88 77" required>
+                </div>
+
+                <p id="apply-error" class="error-text"></p>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('apply-modal')">Bekor qilish</button>
+                    <button type="submit" class="btn btn-primary">Arizani tasdiqlash</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 2-MODAL: MENING ARIZALARIM -->
+    <div id="history-modal" class="modal-overlay hidden">
+        <div class="modal-card modal-wide">
+            <div class="modal-header">
+                <div>
+                    <span class="modal-tag">Nomzod kabineti</span>
+                    <h2>Topshirilgan arizalar tarixi</h2>
+                </div>
+                <button class="close-btn" onclick="closeModal('history-modal')">&times;</button>
+            </div>
+            <div id="applications-list" class="applications-list"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
